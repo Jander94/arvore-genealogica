@@ -278,3 +278,34 @@
     flex-basis: 100%;
   }
 }
+
+/* Celular: modais em tela cheia, botões presos no rodapé */
+@media (max-width: 599px) {
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal .acoes {
+    position: sticky;
+    bottom: -1.5rem;
+    margin: 1.25rem -1.5rem -1.5rem;
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .ficha {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .ficha dd {
+    margin-bottom: 0.6rem;
+  }
+}
