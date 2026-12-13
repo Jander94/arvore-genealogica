@@ -88,9 +88,9 @@ export function montarArvore(pessoas, vinculos, direcao) {
 
   // canto superior esquerdo de cada card dentro do seu bloco (o Dagre devolve o centro do bloco)
   const posicao = new Map()
-  lista.forEach((membros, i) => {
+  const colocar = (i) => {
     const { x, y, width, height } = g.node(String(i))
-    membros.forEach((id, j) =>
+    lista[i].forEach((id, j) =>
       posicao.set(
         id,
         horizontal
@@ -98,8 +98,35 @@ export function montarArvore(pessoas, vinculos, direcao) {
           : { x: x - width / 2 + j * passo, y: y - ALTURA / 2 },
       ),
     )
-  })
+  }
   const centro = (id) => ({ x: posicao.get(id).x + LARGURA / 2, y: posicao.get(id).y + ALTURA / 2 })
+
+  // O Dagre vê o bloco como um nó só e não sabe qual membro desce de qual casal acima: sem isto,
+  // o casal pode sair trocado e as setas se cruzam. Das gerações de cima para baixo, cada bloco
+  // fica na ordem (normal ou invertida, para não separar uma cadeia de casamentos) que deixa
+  // cada membro mais perto dos pais.
+  const eixo = horizontal ? 'y' : 'x'
+  const geracao = horizontal ? 'x' : 'y'
+  const distanciaDosPais = (membros) =>
+    membros.reduce((soma, id) => {
+      const pais = paisDe.get(id)
+      if (!pais) return soma
+      const alvo = pais.reduce((s, p) => s + centro(p)[eixo], 0) / pais.length
+      return soma + Math.abs(centro(id)[eixo] - alvo)
+    }, 0)
+  lista
+    .map((_, i) => i)
+    .sort((a, b) => g.node(String(a))[geracao] - g.node(String(b))[geracao])
+    .forEach((i) => {
+      colocar(i)
+      const antes = distanciaDosPais(lista[i])
+      lista[i].reverse()
+      colocar(i)
+      if (distanciaDosPais(lista[i]) >= antes) {
+        lista[i].reverse()
+        colocar(i)
+      }
+    })
 
   const lados = {
     sourcePosition: horizontal ? Position.Right : Position.Bottom,

@@ -83,6 +83,7 @@ Pessoas e parentescos já são cadastrados, mas só se vê a família ficha por 
 4. **ARV-05** The system SHALL ligar os dois cônjuges de cada registro `CONJUGE` ao mesmo ponto de união, tenham filhos ou não, deixando o casal na mesma geração.
 5. **ARV-16** IF uma pessoa tem só o pai ou só a mãe cadastrado THEN the system SHALL desenhar uma seta desse pai ou mãe direto até ela.
 6. **ARV-17** The system SHALL desenhar as linhas em ângulo reto e sem os pontos de conexão visíveis nas bordas dos cards.
+7. **ARV-18** WHEN um casal tem pais cadastrados acima THEN the system SHALL colocar cada cônjuge do lado dos próprios pais, sem as setas dos dois casais de cima se cruzarem (correção de 2026-12-13; o Dagre vê o casal como um bloco só).
 5. **ARV-06** The system SHALL posicionar os cards com Dagre de cima para baixo, cada pai ou mãe numa linha acima dos filhos.
 6. **ARV-07** The system SHALL calcular as posições no navegador a cada carregamento, sem gravar coordenadas no banco.
 7. **ARV-08** WHEN a árvore termina de carregar THEN the system SHALL enquadrar a árvore inteira na área visível.
