@@ -1,0 +1,14 @@
+[build]
+  # npm funciona tanto se o Netlify instalar com bun quanto com npm
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # o Vite 8 pede Node 20.19+ ou 22.12+
+  NODE_VERSION = "22"
+
+# BrowserRouter: abrir /arvore direto (ou dar F5) precisa servir o index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
