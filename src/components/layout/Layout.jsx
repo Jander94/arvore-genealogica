@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { sair } from '../../services/authService'
 import { useSessao } from '../../sessao'
+import BotaoTema from './BotaoTema'
 
 export default function Layout() {
   const { sessao, carregando } = useSessao()
@@ -21,11 +22,12 @@ export default function Layout() {
         <NavLink to="/" end>Início</NavLink>
         <NavLink to="/arvore">Árvore</NavLink>
         {sessao && <NavLink to="/pessoas">Pessoas</NavLink>}
+        <BotaoTema />
         {!carregando &&
           (sessao ? (
-            <button type="button" className="nav-sessao" onClick={encerrar}>Sair</button>
+            <button type="button" onClick={encerrar}>Sair</button>
           ) : (
-            <NavLink to="/entrar" className="nav-sessao">Entrar</NavLink>
+            <NavLink to="/entrar">Entrar</NavLink>
           ))}
       </nav>
       <main className="conteudo">

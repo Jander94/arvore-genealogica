@@ -251,8 +251,13 @@
   opacity: 0;
 }
 
-.nav .nav-sessao {
+/* empurra o tema e Entrar/Sair para a direita */
+.nav .nav-tema {
   margin-left: auto;
+  min-width: 44px;
+  padding: 0.3rem 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .entrar {
