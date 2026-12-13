@@ -309,3 +309,17 @@
     margin-bottom: 0.6rem;
   }
 }
+
+/* Celular: árvore na altura visível, controles de toque */
+@media (max-width: 599px) {
+  /* menu 45px + padding 1rem×2 + título 2.1rem + margem 1rem ≈ 8rem */
+  .arvore {
+    height: calc(100svh - 8rem);
+    min-height: 0;
+  }
+
+  .arvore .react-flow__controls-button {
+    width: 44px;
+    height: 44px;
+  }
+}
