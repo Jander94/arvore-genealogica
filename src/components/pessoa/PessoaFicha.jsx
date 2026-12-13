@@ -40,6 +40,7 @@ export default function PessoaFicha({ pessoa, pessoas, onEditar, onExcluir, onPe
     ['Data de falecimento', data(pessoa.data_falecimento)],
     ['Local de nascimento', pessoa.local_nascimento],
     ['Biografia', pessoa.biografia],
+    ['Atual', pessoa.atual && 'Sim'],
   ].filter(([, valor]) => valor)
 
   const parentes = vinculos && parentesDe(pessoa.id, vinculos, pessoas)

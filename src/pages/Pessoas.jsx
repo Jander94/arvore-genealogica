@@ -57,7 +57,7 @@ export default function Pessoas() {
           {visiveis.map((p) => (
             <li
               key={p.id}
-              className="card"
+              className={p.atual ? 'card atual' : 'card'}
               tabIndex={0}
               aria-label={`Abrir ficha de ${nomeCompleto(p)}`}
               onClick={() => setFichaId(p.id)}

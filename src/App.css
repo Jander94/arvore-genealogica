@@ -155,6 +155,7 @@
 
 .form label.caixa input {
   width: auto;
+  accent-color: var(--accent);
   min-height: 0;
 }
 
@@ -224,6 +225,14 @@
   box-shadow: var(--shadow);
   line-height: 1.25;
   text-align: center;
+}
+
+/* quem é atual: achar de longe com zoom afastado (feature atual) */
+.no-pessoa.atual,
+.lista li.card.atual {
+  border: 2px solid var(--accent);
+  /* --accent-bg é translúcido: sobre a superfície para os pontos do fundo não vazarem */
+  background: linear-gradient(var(--accent-bg), var(--accent-bg)), var(--surface);
 }
 
 .no-pessoa small {
