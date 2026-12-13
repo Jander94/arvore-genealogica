@@ -146,6 +146,18 @@
   font-weight: 500;
 }
 
+.form label.caixa {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form label.caixa input {
+  width: auto;
+  min-height: 0;
+}
+
 .acoes {
   display: flex;
   flex-wrap: wrap;

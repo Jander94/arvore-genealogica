@@ -9,6 +9,7 @@ create table pessoas (
   data_falecimento date,
   local_nascimento text,
   biografia text,
+  atual boolean not null default false,
   created_at timestamptz default now()
 );
 

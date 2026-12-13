@@ -10,6 +10,14 @@ Aplicação pessoal para cadastrar a família e ver a árvore genealógica. Reac
 4. Faça a configuração de login abaixo.
 5. `bun install` e `bun run dev`.
 
+### Banco criado antes da coluna "atual"
+
+Se o seu banco foi criado antes da opção "Atual", rode uma vez no **SQL Editor** (mantém todas as pessoas, marcadas como não atuais):
+
+```sql
+alter table pessoas add column if not exists atual boolean not null default false;
+```
+
 ## Login (passo manual no painel do Supabase)
 
 Só o proprietário entra; não existe tela de cadastro no app.

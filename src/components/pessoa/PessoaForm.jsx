@@ -9,6 +9,7 @@ export default function PessoaForm({ pessoa, inicial, onSalvo, onCancelar }) {
   const [dados, setDados] = useState(() =>
     Object.fromEntries(CAMPOS.map((c) => [c, (pessoa ?? inicial)?.[c] ?? ''])),
   )
+  const [atual, setAtual] = useState(pessoa?.atual ?? false)
   const [erro, setErro] = useState('')
   const [salvando, setSalvando] = useState(false)
 
@@ -21,7 +22,7 @@ export default function PessoaForm({ pessoa, inicial, onSalvo, onCancelar }) {
   async function enviar(e) {
     e.preventDefault()
     if (!dados.nome.trim()) return setErro('Informe o nome.')
-    const registro = Object.fromEntries(CAMPOS.map((c) => [c, dados[c].trim() || null]))
+    const registro = { ...Object.fromEntries(CAMPOS.map((c) => [c, dados[c].trim() || null])), atual }
     setSalvando(true)
     try {
       onSalvo(await salvarPessoa(registro, pessoa?.id))
@@ -48,6 +49,10 @@ export default function PessoaForm({ pessoa, inicial, onSalvo, onCancelar }) {
         <label>Data de falecimento<input type="date" {...campo('data_falecimento')} /></label>
         <label>Local de nascimento<input {...campo('local_nascimento')} /></label>
         <label>Biografia<textarea rows={4} {...campo('biografia')} /></label>
+        <label className="caixa">
+          <input type="checkbox" checked={atual} onChange={(e) => setAtual(e.target.checked)} />
+          Atual
+        </label>
         {erro && <p role="alert">{erro}</p>}
         <div className="acoes">
           <button type="button" onClick={onCancelar}>Cancelar</button>
