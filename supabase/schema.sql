@@ -22,20 +22,25 @@ create table parentescos (
   unique (pessoa_id, parente_id, tipo)
 );
 
--- MVP sem login: qualquer pessoa com a chave anon lê e grava (ver README, "Segurança").
+-- Visitante (anon) só lê; o proprietário logado (authenticated) lê e grava. Ver README, "Segurança".
 alter table pessoas enable row level security;
 alter table parentescos enable row level security;
 
-create policy "anon acesso total" on pessoas
-  for all to anon using (true) with check (true);
-create policy "anon acesso total" on parentescos
-  for all to anon using (true) with check (true);
+-- Projetos Supabase novos não concedem privilégios por padrão; a policy sozinha não basta.
+-- revoke all antes: truncate ignora o RLS
+revoke all on pessoas, parentescos from anon, authenticated;
+grant select on pessoas, parentescos to anon;
+grant select, insert, update, delete on pessoas, parentescos to authenticated;
 
--- Projetos Supabase novos não concedem privilégios ao anon por padrão; a policy sozinha não basta.
-grant select, insert, update, delete on pessoas, parentescos to anon;
+create policy "leitura publica" on pessoas for select to anon using (true);
+create policy "leitura publica" on parentescos for select to anon using (true);
+-- cadastro público desligado no painel: o único authenticated é o proprietário (README)
+create policy "proprietario acesso total" on pessoas
+  for all to authenticated using (true) with check (true);
+create policy "proprietario acesso total" on parentescos
+  for all to authenticated using (true) with check (true);
 
 -- Um pai e uma mãe por pessoa; o mesmo casal uma vez só, em qualquer direção.
--- Banco criado antes de 2026-12-13: rode só este bloco no SQL Editor.
 create unique index parentescos_um_pai_uma_mae on parentescos (pessoa_id, tipo)
   where tipo in ('PAI', 'MAE');
 create unique index parentescos_casal_unico

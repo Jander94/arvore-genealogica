@@ -7,8 +7,23 @@ Aplicação pessoal para cadastrar a família e ver a árvore genealógica. Reac
 1. Crie um projeto em [supabase.com](https://supabase.com).
 2. No **SQL Editor** do projeto, cole e rode [supabase/schema.sql](supabase/schema.sql).
 3. Copie `.env.example` para `.env.local` e preencha com a **Project URL** e a chave **anon/public** (Project Settings → API). Nunca use a chave `service_role` aqui.
-4. `bun install` e `bun run dev`.
+4. Faça a configuração de login abaixo.
+5. `bun install` e `bun run dev`.
+
+## Login (passo manual no painel do Supabase)
+
+Só o proprietário entra; não existe tela de cadastro no app.
+
+1. **Desligue o cadastro público**: Authentication → Sign In / Providers (em versões antigas, Authentication → Settings) → desmarque **Allow new users to sign up** e salve.
+2. **Crie o seu usuário**: Authentication → Users → **Add user** → **Create new user**, com e-mail e senha, marcando **Auto Confirm User**.
+
+Os nomes dos menus mudam entre versões do painel; se algum não bater, procure pela opção equivalente.
+
+Esqueceu a senha? Abra o seu usuário em Authentication → Users e use a opção de redefinir a senha ou de enviar o e-mail de recuperação.
 
 ## Segurança
 
-Esta versão não tem login. O schema cria políticas RLS que liberam leitura e escrita para o role `anon` em `pessoas` e `parentescos`. A chave anon vai no JavaScript do site, então qualquer pessoa que encontre o endereço pode consultar e alterar os dados. Não cadastre informações privadas ou sensíveis até existir autenticação.
+- Visitante sem login (role `anon`): **só lê** `pessoas` e `parentescos`. O banco recusa qualquer inserção, alteração ou exclusão, mesmo chamando a API direto com a chave anon.
+- Proprietário logado (role `authenticated`): lê e grava. Como o cadastro público está desligado, o único usuário é o que você criar no painel. Se o cadastro for religado, qualquer pessoa que criar conta poderá gravar.
+- A árvore é **pública para leitura**: quem tiver o endereço vê nomes, datas, locais e biografias. Não cadastre informações que não podem ser públicas.
+- Nunca coloque a chave `service_role` no frontend: ela ignora o RLS.

@@ -17,4 +17,5 @@ Sem executor de testes, por decisão do usuário (AD-001). Portão: `bun run bui
 - 2026-12-13: linhas trocadas por ponto de união (Q6 na spec, ARV-04/05/16/17). Cada casal vira um bloco único no Dagre (`src/utils/arvore.js`) para ninguém cair entre os cônjuges; peso de aresta não resolvia o empate na ordenação.
 - Falta: usuário percorrer os Independent Tests da spec de `arvore` no navegador.
 - Avisos do build: bundle JS de ~790 kB (>500 kB); dá para carregar `/arvore` sob demanda com `React.lazy` se incomodar.
+- Feature `login`: spec aprovada em 2026-12-13. S1 (banco: permissões em `schema.sql`, README; `login.sql` removido, usuário recriou o banco) e S2 (entrar/sair: `SessaoProvider`, `src/sessao.js`, `pages/Entrar.jsx`, menu) implementadas; build e lint verdes. S3 (visitante só lê: `RequerLogin` em `/pessoas`, Início e ficha sem edição) implementada. Falta o usuário percorrer os Independent Tests da spec de `login`. Usuário recriou o banco com `schema.sql`.
 - Próximo: Etapa 7 (publicação no Netlify), só com autorização explícita (AD-002).

@@ -229,3 +229,12 @@
 .arvore .react-flow__handle {
   opacity: 0;
 }
+
+.nav .nav-sessao {
+  margin-left: auto;
+}
+
+.entrar {
+  max-width: 24rem;
+  margin: 2rem auto;
+}

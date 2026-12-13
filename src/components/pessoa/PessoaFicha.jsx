@@ -5,6 +5,7 @@ import RemoverParentesco from '../parentesco/RemoverParentesco'
 import { listarParentescos } from '../../services/parentescosService'
 import { parentesDe } from '../../utils/parentescos'
 import { nomeCompleto } from '../../utils/pessoas'
+import { useSessao } from '../../sessao'
 
 // 'AAAA-MM-DD' sem passar por Date, que deslocaria o dia pelo fuso
 const data = (d) => d && d.split('-').reverse().join('/')
@@ -15,6 +16,8 @@ export default function PessoaFicha({ pessoa, pessoas, onEditar, onExcluir, onPe
   const [erro, setErro] = useState('')
   const [adicionando, setAdicionando] = useState(false)
   const [removendo, setRemovendo] = useState(null)
+  // visitante (ou sessão ainda carregando) só lê; o banco também recusa a gravação
+  const podeEditar = !!useSessao().sessao
 
   const carregar = useCallback(
     () =>
@@ -67,20 +70,26 @@ export default function PessoaFicha({ pessoa, pessoas, onEditar, onExcluir, onPe
               <span>
                 {p.rotulo} {nomeCompleto(p.pessoa)}
               </span>
-              <button type="button" onClick={() => setRemovendo(p)}>Remover</button>
+              {podeEditar && (
+                <button type="button" onClick={() => setRemovendo(p)}>Remover</button>
+              )}
             </li>
           ))}
         </ul>
       )}
       <div className="acoes">
-        <button type="button" className="primario" onClick={() => setAdicionando(true)} disabled={!parentes}>
-          Adicionar parente
-        </button>
-        <button type="button" onClick={onEditar}>Editar</button>
-        <button type="button" onClick={onExcluir}>Excluir</button>
+        {podeEditar && (
+          <>
+            <button type="button" className="primario" onClick={() => setAdicionando(true)} disabled={!parentes}>
+              Adicionar parente
+            </button>
+            <button type="button" onClick={onEditar}>Editar</button>
+            <button type="button" onClick={onExcluir}>Excluir</button>
+          </>
+        )}
         <button type="button" onClick={onClose}>Fechar</button>
       </div>
-      {adicionando && (
+      {podeEditar && adicionando && (
         <AdicionarParente
           pessoa={pessoa}
           pessoas={pessoas}
@@ -94,7 +103,7 @@ export default function PessoaFicha({ pessoa, pessoas, onEditar, onExcluir, onPe
           onClose={() => setAdicionando(false)}
         />
       )}
-      {removendo && (
+      {podeEditar && removendo && (
         <RemoverParentesco
           parente={removendo}
           onCancelar={() => setRemovendo(null)}

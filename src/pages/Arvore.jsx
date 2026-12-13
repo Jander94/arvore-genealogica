@@ -10,6 +10,7 @@ import PessoaForm from '../components/pessoa/PessoaForm'
 import { listarTodosParentescos } from '../services/parentescosService'
 import { listarPessoas } from '../services/pessoasService'
 import { montarArvore } from '../utils/arvore'
+import { useSessao } from '../sessao'
 
 const nodeTypes = { pessoa: PessoaNode, uniao: UniaoNode }
 
@@ -17,6 +18,7 @@ export default function Arvore() {
   const [dados, setDados] = useState(null)
   const [erro, setErro] = useState('')
   const [direcao, setDirecao] = useState('TB')
+  const logado = !!useSessao().sessao
   // mesmo arranjo de modais de pages/Pessoas.jsx
   const [fichaId, setFichaId] = useState(null)
   const [formulario, setFormulario] = useState(null)
@@ -88,14 +90,14 @@ export default function Arvore() {
           onClose={() => setFichaId(null)}
         />
       )}
-      {formulario && (
+      {logado && formulario && (
         <PessoaForm
           pessoa={formulario}
           onCancelar={() => setFormulario(null)}
           onSalvo={() => carregar().then(() => setFormulario(null))}
         />
       )}
-      {excluindo && (
+      {logado && excluindo && (
         <ExcluirPessoa
           pessoa={excluindo}
           onCancelar={() => setExcluindo(null)}
