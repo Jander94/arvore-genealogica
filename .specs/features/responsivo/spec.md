@@ -1,5 +1,7 @@
 # Responsivo Specification
 
+**Approved**: 2026-12-13 - user: "Aprovo"
+
 ## Problem Statement
 
 O app foi feito e testado só no desktop. No celular, o menu, a lista de pessoas, os modais (ficha, formulário, adicionar parente, confirmações) e a árvore não têm regras para telas estreitas nem para toque. Esta feature adapta o layout para celular e tablet sem mudar o comportamento nem piorar o desktop.
