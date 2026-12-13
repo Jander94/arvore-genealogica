@@ -19,4 +19,6 @@ Sem executor de testes, por decisão do usuário (AD-001). Portão: `bun run bui
 - Falta: usuário percorrer os Independent Tests da spec de `arvore` no navegador.
 - Avisos do build: bundle JS de ~790 kB (>500 kB); dá para carregar `/arvore` sob demanda com `React.lazy` se incomodar.
 - Feature `login`: spec aprovada em 2026-12-13. S1 (banco: permissões em `schema.sql`, README; `login.sql` removido, usuário recriou o banco) e S2 (entrar/sair: `SessaoProvider`, `src/sessao.js`, `pages/Entrar.jsx`, menu) implementadas; build e lint verdes. S3 (visitante só lê: `RequerLogin` em `/pessoas`, Início e ficha sem edição) implementada. Falta o usuário percorrer os Independent Tests da spec de `login`. Usuário recriou o banco com `schema.sql`.
+- Feature `login`: commitada em `2c00d85`.
+- Feature `responsivo`: spec escrita em 2026-12-13 com as respostas do usuário (Q1–Q6), **ainda não aprovada**. Próximo passo num chat novo: apresentar `.specs/features/responsivo/spec.md`, pedir aprovação, gravar a linha `**Approved**` e construir as 3 fatias do "Plano de execução" no fim da spec, com um commit por fatia (AD-004).
 - Próximo: Etapa 7 (publicação no Netlify), só com autorização explícita (AD-002).
