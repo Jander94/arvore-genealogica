@@ -1,0 +1,231 @@
+/* Layout */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.nav a {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--text-h);
+}
+
+.nav a.active {
+  color: var(--accent);
+}
+
+.conteudo {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* a árvore usa a largura toda da janela */
+.conteudo:has(.arvore) {
+  max-width: none;
+}
+
+/* Início */
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.atalho {
+  padding: 2.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text-h);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.atalho:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Pessoas */
+.barra {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.barra input {
+  flex: 1;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lista li:last-child {
+  border-bottom: 0;
+}
+
+.lista li span {
+  flex: 1;
+  color: var(--text-h);
+}
+
+.lista li.card {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.lista li.card:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.lista li.card:hover {
+  border-color: var(--accent);
+}
+
+.lista li.card span {
+  font-weight: 500;
+}
+
+/* Modais */
+.modal {
+  width: min(34rem, 92vw);
+  max-height: 90svh;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--text-h);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+.ficha dt {
+  color: var(--muted);
+}
+
+.ficha dd {
+  margin: 0;
+  color: var(--text-h);
+  white-space: pre-wrap;
+}
+
+.lista.escolha {
+  max-height: 16rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.lista.escolha li {
+  padding: 0;
+}
+
+.lista.escolha button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+}
+
+/* Árvore */
+.arvore {
+  height: calc(100svh - 11rem);
+  min-height: 24rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.no-pessoa {
+  display: grid;
+  place-content: center;
+  gap: 0.1rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.no-pessoa small {
+  color: var(--muted);
+}
+
+.no-uniao {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* os handles só ancoram as linhas; não há conexão manual */
+.arvore .react-flow__handle {
+  opacity: 0;
+}
