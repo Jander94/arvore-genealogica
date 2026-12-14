@@ -74,6 +74,7 @@ export default function Pessoas() {
         <PessoaFicha
           pessoa={ficha}
           pessoas={pessoas}
+          comParentes
           onEditar={() => setFormulario(ficha)}
           onExcluir={() => setExcluindo(ficha)}
           onPessoasMudaram={carregar}

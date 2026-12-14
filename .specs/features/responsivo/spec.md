@@ -110,7 +110,7 @@ O app foi feito e testado só no desktop. No celular, o menu, a lista de pessoas
 
 **Acceptance Criteria**:
 
-1. **RES-12** WHILE a largura é de 600px ou mais the system SHALL manter o layout atual (menu, lista, modais centralizados de até 34rem, árvore), sem mudança visível em 1280px.
+1. **RES-12** WHILE a largura é de 600px ou mais the system SHALL manter o layout atual (menu, lista, modais centralizados de até 34rem, e a ficha de até 48rem desde 2026-12-13, árvore), sem mudança visível em 1280px.
 2. **RES-13** WHILE a largura está entre 600px e 1024px the system SHALL exibir todas as páginas sem rolagem horizontal e com os modais centralizados.
 
 **Independent Test**: comparar `/`, `/pessoas`, `/arvore` e uma ficha em 1280px antes e depois da mudança; abrir as mesmas telas em 768px.

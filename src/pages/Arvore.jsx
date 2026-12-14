@@ -85,8 +85,6 @@ export default function Arvore() {
           pessoas={dados.pessoas}
           onEditar={() => setFormulario(ficha)}
           onExcluir={() => setExcluindo(ficha)}
-          onPessoasMudaram={carregar}
-          onVinculosMudaram={carregar}
           onClose={() => setFichaId(null)}
         />
       )}
